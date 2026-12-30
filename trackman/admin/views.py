@@ -124,8 +124,9 @@ def reports_bmi():
         f = io.StringIO()
         writer = csv.writer(f)
 
-        tracks = TrackLog.query.filter(TrackLog.played >= start,
-                                       TrackLog.played <= end).all()
+        tracks = (TrackLog.query.filter(TrackLog.played >= start,
+                                        TrackLog.played <= end)
+                  .order_by(TrackLog.played, TrackLog.id).all())
         for track in tracks:
             writer.writerow([
                 current_app.config['TRACKMAN_NAME'],
